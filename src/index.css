@@ -1940,4 +1940,49 @@ button {
     padding: 0.28rem 0.5rem;
     font-size: 0.67rem;
   }
+
+  /* =========================================
+   MOBILE VIEW FIXES (Avatar & Overflow-X)
+========================================= */
+@media (max-width: 768px) {
+  /* 1. Prevent Horizontal Overflow globally on mobile */
+  body, .portfolio-root, .hero-section {
+    overflow-x: hidden !important;
+    width: 100%;
+    max-width: 100vw;
+  }
+
+  /* 2. Make Hero Name wrap properly on mobile to prevent overflow */
+  .hero-name-row {
+    white-space: normal !important;
+    font-size: clamp(2.4rem, 8.5vw, 3.8rem) !important;
+    text-align: center;
+    word-break: break-word;
+  }
+
+  /* 3. Make Avatar / Hero Visual smaller by default on mobile */
+  .hero-avatar, 
+  .avatar-container, 
+  .tech-bg-canvas + div {
+    max-width: 220px !important;
+    max-height: 220px !important;
+    width: 70vw !important;
+    height: 70vw !important;
+    margin: 0 auto;
+  }
+
+  /* 4. Fix general section padding and container widths on mobile */
+  .container, 
+  .header-inner, 
+  .hero-content-wrap {
+    width: 100% !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+    box-sizing: border-box;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
 }
