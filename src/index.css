@@ -1941,22 +1941,45 @@ button {
     font-size: 0.67rem;
   }
 
- /* =========================================
-   CLEAN MOBILE FIX (Avatar & Overflow-X)
+/* =========================================
+   FINAL LAYOUT & OVERFLOW FIX
 ========================================= */
 @media (max-width: 768px) {
-  /* 1. Prevent horizontal page scrolling */
-  body, html {
+  /* 1. Stop horizontal overflow */
+  body, html, .portfolio-root {
     overflow-x: hidden !important;
-    width: 100%;
+    width: 100% !important;
+    max-width: 100vw !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
-  /* 2. Prevent hero titles from overflowing */
-  .hero-name-row {
-    white-space: normal !important;
-    font-size: clamp(2.3rem, 8.5vw, 4rem) !important;
-    word-break: break-word;
+  /* 2. Fix container padding so sections stay inside viewport */
+  .container, 
+  .header-inner, 
+  .hero-content-wrap,
+  .section-block {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+    box-sizing: border-box !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
   }
+
+  /* 3. Ensure Bento grids and cards don't overflow */
+  .stats-bento-grid, 
+  .about-grid,
+  .experience-card,
+  .about-narrative-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+}
 
   /* 3. Make Avatar slightly smaller on mobile without breaking layout */
   .hero-section canvas, 
